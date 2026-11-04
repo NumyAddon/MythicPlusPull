@@ -35,7 +35,7 @@ do
                 if not plate then return; end
 
                 for _, child in ipairs({plate:GetChildren()}) do
-                    if child:GetFrameStrata() == 'MEDIUM' and child:GetSourceLocation():match('Platynator') then
+                    if scrubsecretvalues(child:GetFrameStrata()) == 'MEDIUM' and (scrubsecretvalues(child:GetSourceLocation()) or ''):match('Platynator') then
                         return child;
                     end
                 end
@@ -170,7 +170,7 @@ function MPP:FullUpdate()
     if isActive then
         for _, plate in ipairs(C_NamePlate.GetNamePlates()) do
             local unit = plate.UnitFrame and plate.UnitFrame.unit
-            self:OnAddNameplate(unit)
+            if unit then self:OnAddNameplate(unit) end
         end
     end
     self:CalculatePull()
@@ -548,7 +548,7 @@ end
 function MPP:GetPulledUnits()
     local pulledUnits = {}
     for _, nameplate in pairs(C_NamePlate.GetNamePlates()) do
-        if nameplate.UnitFrame.unitExists then
+        if nameplate.UnitFrame and nameplate.UnitFrame.unitExists then
             if self:IsUnitPulled(nameplate.UnitFrame.displayedUnit) then
                 tinsert(pulledUnits, nameplate.UnitFrame.displayedUnit)
             end
