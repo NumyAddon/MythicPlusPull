@@ -626,7 +626,7 @@ function MPP:CalculatePull()
     self.statusBarPool:ReleaseAll()
     local mainBar = self.statusBarPool:Acquire()
     mainBar:SetSize(totalCount, 10)
-    mainBar:SetPoint("LEFT")
+    mainBar:SetPoint("LEFT", 0.5, 0)
     mainBar:SetStatusBarTexture("Interface/TargetingFrame/UI-StatusBar")
     mainBar:SetMinMaxValues(0, totalCount)
     mainBar:SetValue(0)
@@ -661,12 +661,12 @@ function MPP:CalculatePull()
             local estimatedTotal = currentCountBar:GetStatusBarTexture():GetRight()
 
             local percentCalculator = self:GetPercentCalculator(totalCount)
-            local pullPercent = AbbreviateNumbers(pullCount, percentCalculator)
-            local estimatedPercent = AbbreviateNumbers(estimatedTotal, percentCalculator)
+            local pullPercent = hasallsecretcaps and "?" or AbbreviateNumbers(pullCount, percentCalculator)
+            local estimatedPercent = hasallsecretcaps and "?" or AbbreviateNumbers(estimatedTotal, percentCalculator)
 
             self:UpdateCurrentPullEstimate(
-                C_StringUtil.RoundToNearestString(pullCount),
-                C_StringUtil.RoundToNearestString(estimatedTotal),
+                ("%d"):format(pullCount),
+                ("%d"):format(estimatedTotal),
                 pullPercent,
                 estimatedPercent
             )
